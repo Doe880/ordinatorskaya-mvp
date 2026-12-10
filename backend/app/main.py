@@ -28,6 +28,12 @@ from .schemas import (
 from .security import create_access_token, decode_access_token, hash_password, verify_password
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
+@app.get("/api/health")
+def health_check():
+    return {
+        "status": "ok",
+        "app": "Ordinatorskaya"
+    }
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
