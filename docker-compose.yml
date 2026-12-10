@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:18
+    container_name: ordinatorskaya-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ordinatorskaya
+      POSTGRES_USER: ordinatorskaya
+      POSTGRES_PASSWORD: ordinatorskaya_local
+    ports:
+      - "5434:5432"
+    volumes:
+      - ordinatorskaya_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ordinatorskaya -d ordinatorskaya"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  ordinatorskaya_pgdata:
